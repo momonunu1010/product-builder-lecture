@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101213">
+  <title>럭키픽 — 로또 번호 추첨</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#"><span class="mark" aria-hidden="true">✦</span> 럭키픽</a>
+      <a class="top-link" href="#history"><span aria-hidden="true">◷</span> 추첨 기록</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow"><span></span> LOTTO 6/45</p>
+      <h1 id="title">로또 번호 추첨<span>.</span></h1>
+      <p>1부터 45까지, 오늘의 행운 번호 6개를 뽑아보세요.</p>
+    </section>
+
+    <section class="machine" aria-labelledby="draw-title">
+      <div class="machine-heading">
+        <h2 id="draw-title"><span aria-hidden="true">✧</span> 오늘의 행운 번호</h2>
+        <span class="status"><i></i><span id="status">추첨 대기</span></span>
+      </div>
+      <div class="tray" aria-live="polite" aria-label="추첨 결과">
+        <div id="balls" class="balls">
+          <span class="ball empty">–</span><span class="ball empty">–</span><span class="ball empty">–</span>
+          <span class="ball empty">–</span><span class="ball empty">–</span><span class="ball empty">–</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="draw" class="primary"><span aria-hidden="true">✦</span> 번호 추첨하기</button>
+        <button id="copy" class="secondary" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>번호 복사</span></button>
+      </div>
+      <div class="legend" aria-label="번호 구간별 색상">
+        <span><i class="yellow"></i>1–10</span><span><i class="blue"></i>11–20</span><span><i class="red"></i>21–30</span><span><i class="gray"></i>31–40</span><span><i class="green"></i>41–45</span>
+      </div>
+    </section>
+
+    <section id="history" class="history" aria-labelledby="history-title">
+      <div class="history-heading"><h2 id="history-title"><span aria-hidden="true">◷</span> 추첨 기록 <small id="count">0</small></h2><button id="clear" disabled>기록 지우기</button></div>
+      <div id="records"></div>
+    </section>
+    <noscript>번호를 추첨하려면 브라우저에서 자바스크립트를 활성화해 주세요.</noscript>
+  </main>
+  <footer class="wrap"><span>✦ &nbsp; 럭키픽</span><span>무작위로 생성한 번호는 재미로만 이용해 주세요.</span></footer>
+  <dialog id="confirm"><form method="dialog"><h2>추첨 기록을 지울까요?</h2><p>이 브라우저에 저장된 추첨 기록이 모두 삭제됩니다.</p><div class="actions"><button class="secondary" value="cancel" autofocus>취소</button><button class="primary" value="clear">기록 지우기</button></div></form></dialog>
+</body>
+</html>
