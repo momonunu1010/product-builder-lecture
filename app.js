@@ -120,3 +120,26 @@ confirm.addEventListener('close', () => {
 });
 
 renderHistory();
+
+const themeToggle = document.getElementById('theme-toggle');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const root = document.documentElement;
+
+function updateThemeToggle() {
+  const light = root.dataset.theme === 'light';
+  themeToggle.setAttribute('aria-pressed', String(light));
+  themeColor.content = light ? '#f5f7f1' : '#101213';
+}
+
+themeToggle.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  updateThemeToggle();
+  try {
+    localStorage.setItem('luckypick.theme', root.dataset.theme);
+  } catch {
+    // The toggle remains available when browser storage is disabled.
+  }
+});
+
+updateThemeToggle();
+themeToggle.hidden = false;

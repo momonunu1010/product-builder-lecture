@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101213">
+  <script>
+    try {
+      const theme = localStorage.getItem('luckypick.theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <title>럭키픽 — 로또 번호 추첨</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -12,7 +18,12 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="#"><span class="mark" aria-hidden="true">✦</span> 럭키픽</a>
-      <a class="top-link" href="#history"><span aria-hidden="true">◷</span> 추첨 기록</a>
+      <div class="top-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" hidden>
+          <span class="theme-icon" aria-hidden="true"></span> 라이트 모드
+        </button>
+        <a class="top-link" href="#history"><span aria-hidden="true">◷</span> 추첨 기록</a>
+      </div>
     </div>
   </header>
   <main class="wrap">

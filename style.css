@@ -56,3 +56,24 @@ dialog{max-width:calc(100% - 40px);background:var(--panel);color:var(--text);bor
 dialog::backdrop{background:#000a}
 dialog p{color:var(--muted);font-size:14px}
 @media(max-width:520px){.wrap{width:calc(100% - 28px)}.bar{height:59px}.intro{padding:50px 0 29px}.machine{padding:15px}.tray{padding:24px 6px}.legend{gap:8px 11px}.record{padding-inline:8px}.record .ball{width:23px}.primary,.secondary{padding-inline:9px}footer.wrap{width:calc(100% - 28px)}}
+
+.top-actions{display:flex;align-items:center;gap:clamp(9px,3vw,19px)}
+.theme-toggle{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:12px;padding:7px 8px;white-space:nowrap}
+.theme-toggle[hidden]{display:none}
+.theme-toggle:hover{border-color:var(--muted)}
+.theme-icon::before{content:"☀"}
+[data-theme="light"] .theme-icon::before{content:"☾"}
+button:focus-visible,a:focus-visible{outline-color:var(--text)}
+[data-theme="light"]{color-scheme:light;--bg:#f5f7f1;--panel:#fff;--line:#d7ded1;--text:#202820;--muted:#536052;--accent:#3d611c}
+[data-theme="light"] body{background:radial-gradient(ellipse 590px 340px at 50% 215px,#e3edcf 0%,transparent 100%),var(--bg)}
+[data-theme="light"] .top{background:#f9fbf6;border-color:var(--line)}
+[data-theme="light"] .mark,[data-theme="light"] .primary{background:#d8fa75}
+[data-theme="light"] .primary:hover{background:#c7ea60}
+[data-theme="light"] .eyebrow,[data-theme="light"] .status{background:#eef4e6;border-color:#cbd7bf;color:var(--accent)}
+[data-theme="light"] .tray{background:radial-gradient(ellipse at center,#f6faf0 0%,#eaf0e3 80%);border-color:var(--line)}
+[data-theme="light"] .ball.empty{background:#f5f8f1;border-color:#87967e;color:#536052}
+[data-theme="light"] .secondary{background:#f3f6ef;border-color:var(--line)}
+[data-theme="light"] .secondary:hover:not(:disabled){background:#e6eedf}
+[data-theme="light"] .empty-records,[data-theme="light"] .record{background:var(--panel)}
+[data-theme="light"] .history h2 small{background:#e8eee1}
+[data-theme="light"] .machine{box-shadow:0 22px 50px #263a151a}
