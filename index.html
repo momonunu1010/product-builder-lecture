@@ -117,6 +117,18 @@ li {
 }
 .mini-balls { display: flex; gap: 5px; }
 .mini-balls .ball { width: clamp(23px, 7vw, 34px); font-size: .875rem; box-shadow: none; }
+.contact { margin-top: 28px; }
+.contact form { display: grid; gap: 16px; margin-top: 20px; }
+.contact label { display: grid; gap: 6px; font-weight: 650; }
+.contact input, .contact textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 10px;
+  padding: 11px 12px; color: var(--text); background: var(--empty); font: inherit;
+}
+.contact textarea { resize: vertical; }
+.contact :is(input, textarea):focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.contact button { justify-self: start; }
 @media (prefers-reduced-motion: no-preference) {
   .ball.drawn { animation: pop .32s ease-out both; animation-delay: calc(var(--position) * 35ms); }
   @keyframes pop { from { transform: scale(.75); opacity: .4; } to { transform: scale(1); opacity: 1; } }
@@ -153,6 +165,21 @@ li {
   <section class="history" id="history" aria-labelledby="history-heading" hidden>
     <h2 id="history-heading">최근 추첨 기록</h2>
     <ol id="records"></ol>
+  </section>
+  <section class="card contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">제휴 문의</h2>
+    <form action="https://formspree.io/f/mjyrbnyp" method="post">
+      <label>이름 또는 회사명
+        <input name="name" type="text" required>
+      </label>
+      <label>회신 이메일
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label>문의 내용
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+      <button class="primary" type="submit">문의 보내기</button>
+    </form>
   </section>
 </main>
 <script>
