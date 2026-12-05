@@ -4,25 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#15101e">
+<script>
+const themeKey = 'lucky-ball-theme';
+let savedTheme;
+try {
+  savedTheme = localStorage.getItem(themeKey);
+} catch {}
+document.documentElement.dataset.theme = ['dark', 'light'].includes(savedTheme)
+  ? savedTheme
+  : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+</script>
 <title>럭키볼 | 로또 번호 추첨</title>
 <style>
 :root {
   color-scheme: dark;
   font-family: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  color: #f8f3ff;
-  background: #15101e;
+  color: var(--text);
+  background: var(--background);
+  --text: #f8f3ff;
+  --background: #15101e;
   --muted: #c6b7d1;
   --pink: #ff9ccd;
   --line: #453552;
+  --glow: #312041;
+  --card-start: #2b2037;
+  --card-end: #21192c;
+  --button: #34263f;
+  --empty: #221a2d;
+  --shadow: #0d081959;
+  --accent: #ff9ccd;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --text: #261a36;
+  --background: #f9f5ff;
+  --muted: #5d4c6c;
+  --line: #d8c9e4;
+  --glow: #f0d9fa;
+  --card-start: #fff;
+  --card-end: #f8f0fd;
+  --button: #f1e7f7;
+  --empty: #fbf6ff;
+  --shadow: #593a731f;
+  --accent: #83345f;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(ellipse at 50% 15%, #312041, transparent 65%);
+  background: radial-gradient(ellipse at 50% 15%, var(--glow), transparent 65%);
 }
 .wrap { width: min(100% - 32px, 780px); margin-inline: auto; }
-header { border-bottom: 1px solid #392a46; }
+header { border-bottom: 1px solid var(--line); }
 header .wrap { height: 68px; display: flex; align-items: center; gap: 10px; }
 .brand-icon {
   display: grid; place-items: center; width: 34px; aspect-ratio: 1;
@@ -31,14 +64,14 @@ header .wrap { height: 68px; display: flex; align-items: center; gap: 10px; }
 .brand { font-weight: 800; letter-spacing: .13em; }
 main { padding: clamp(40px, 8vw, 88px) 0 48px; }
 .intro { text-align: center; margin-bottom: 32px; }
-.kicker { color: var(--pink); font-size: .875rem; font-weight: 750; letter-spacing: .23em; }
+.kicker { color: var(--accent); font-size: .875rem; font-weight: 750; letter-spacing: .23em; }
 h1 { margin: 10px 0 14px; font-size: clamp(2rem, 7vw, 3.75rem); letter-spacing: -.075em; line-height: 1.15; }
 p { margin: 0; line-height: 1.6; }
 .intro p:last-child, .hint { color: var(--muted); }
 .card {
   border: 1px solid var(--line); border-radius: 26px;
-  background: linear-gradient(150deg, #2b2037, #21192c);
-  padding: clamp(18px, 5vw, 34px); box-shadow: 0 24px 64px #0d081959;
+  background: linear-gradient(150deg, var(--card-start), var(--card-end));
+  padding: clamp(18px, 5vw, 34px); box-shadow: 0 24px 64px var(--shadow);
 }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 h2 { margin: 0; font-size: 1.125rem; }
@@ -57,7 +90,7 @@ h2 { margin: 0; font-size: 1.125rem; }
   box-shadow: inset 0 -5px 0 #0002, inset 0 2px 0 #fff5;
 }
 .ball.empty {
-  color: #c6b7d1; background: #221a2d; border: 1px dashed #806b91; box-shadow: none;
+  color: var(--muted); background: var(--empty); border: 1px dashed #806b91; box-shadow: none;
 }
 .gold { --ball-color: #ffd578; }
 .blue { --ball-color: #92d7ff; }
@@ -68,11 +101,12 @@ h2 { margin: 0; font-size: 1.125rem; }
 .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
 button {
   cursor: pointer; border-radius: 13px; padding: 12px 19px; font: inherit; font-weight: 750;
-  min-height: 46px; border: 1px solid var(--line); background: #34263f; color: #f8f3ff;
+  min-height: 46px; border: 1px solid var(--line); background: var(--button); color: var(--text);
 }
+#theme-toggle { margin-inline-start: auto; padding-inline: 12px; font-size: .875rem; }
 button.primary { flex: 1 0 160px; background: var(--pink); color: #27152a; border-color: transparent; }
 button:hover:enabled { filter: brightness(1.13); }
-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 button:disabled { opacity: .5; cursor: default; }
 .history { margin-top: 28px; }
 .history[hidden] { display: none; }
@@ -91,7 +125,9 @@ li {
 </head>
 <body>
 <header>
-  <div class="wrap"><span class="brand-icon" aria-hidden="true">✦</span><span class="brand">LUCKY BALL</span></div>
+  <div class="wrap"><span class="brand-icon" aria-hidden="true">✦</span><span class="brand">LUCKY BALL</span>
+    <button id="theme-toggle" type="button" aria-pressed="false">다크 모드</button>
+  </div>
 </header>
 <main class="wrap">
   <div class="intro">
@@ -120,6 +156,25 @@ li {
   </section>
 </main>
 <script>
+const themeToggle = document.querySelector('#theme-toggle');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const root = document.documentElement;
+
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+  themeMeta.content = theme === 'dark' ? '#15101e' : '#f9f5ff';
+}
+
+applyTheme(root.dataset.theme);
+themeToggle.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(theme);
+  try {
+    localStorage.setItem(themeKey, theme);
+  } catch {}
+});
+
 const balls = document.querySelector('#balls');
 const count = document.querySelector('#count');
 const status = document.querySelector('#status');
