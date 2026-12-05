@@ -117,7 +117,8 @@ li {
 }
 .mini-balls { display: flex; gap: 5px; }
 .mini-balls .ball { width: clamp(23px, 7vw, 34px); font-size: .875rem; box-shadow: none; }
-.contact { margin-top: 28px; }
+.contact, .comments { margin-top: 28px; }
+.comments #disqus_thread { margin-top: 16px; }
 .contact form { display: grid; gap: 16px; margin-top: 20px; }
 .contact label { display: grid; gap: 6px; font-weight: 650; }
 .contact input, .contact textarea {
@@ -180,6 +181,11 @@ li {
       </label>
       <button class="primary" type="submit">문의 보내기</button>
     </form>
+  </section>
+  <section class="card comments" aria-labelledby="comments-heading">
+    <h2 id="comments-heading">댓글</h2>
+    <div id="disqus_thread"></div>
+    <noscript>댓글을 보려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
   </section>
 </main>
 <script>
@@ -262,6 +268,24 @@ copy.addEventListener('click', async () => {
     if (draws === copiedDraw) status.textContent = '자동 복사가 실패했습니다. 번호를 선택해 복사하세요 · ' + text;
   }
 });
+</script>
+<script>
+var disqus_config = function () {
+  this.page.url = 'https://momonunu1010.github.io/product-builder-lecture/';
+  this.page.identifier = 'product-builder-lecture-home';
+};
+
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  const embed = document.createElement('script');
+  embed.src = 'https://productbuilder-1fleni6sza.disqus.com/embed.js';
+  embed.setAttribute('data-timestamp', Date.now());
+  embed.addEventListener('error', () => {
+    document.querySelector('#disqus_thread').textContent = '댓글을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+  });
+  document.head.appendChild(embed);
+} else {
+  document.querySelector('#disqus_thread').textContent = '웹에 게시된 페이지에서 댓글을 볼 수 있습니다.';
+}
 </script>
 </body>
 </html>
